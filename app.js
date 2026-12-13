@@ -20,7 +20,7 @@ v0:'From Tawjihi 2008 students’ comments',v1:'In their words, not ours',v2:'Af
 v4:'Swipe to see more →',v3:'Comments are from <a href="https://www.instagram.com/p/Dcn9pZWtvfu/" target="_blank" rel="noopener">the teacher’s Instagram post</a>; read them all there.',
 p0:'Where to find booklets & cards',p1:'Bookshops across Jordan',p2:'Pick your governorate to see the nearest bookshops. Call before visiting to check availability.',p9:'📍 Show bookshops',p10:'Hide bookshops',p3:'bookshops shown',p4:'Hisas Online',p5:'Card orders and platform questions',p6:'Dabrni',p7:'Orders and delivery',p8:'Some addresses come from the <a href="https://www.hisas.online/selling-points" target="_blank" rel="noopener">Hisas Online selling‑points directory</a>.',
 k1:'Contact the teacher',k2:'Instagram',k3:'Facebook',k4:'Mr. Alzghool’s page',k5:'WhatsApp group',k6:'Join for chemistry updates',k7:'Call the teacher',
-ft1:'Alzghool Chemistry · Back to top',ft2:'Teacher’s YouTube channel',ft3:'Design by Rasina'};
+ft1:'Alzghool Chemistry · Back to top',ft2:'Teacher’s YouTube channel',ft3:'Design by RASINA'};
 const ATTR={home:['الرئيسية','Home'],logo:['شعار محمد الزغول','Mohammad Alzghool logo'],photo:['الأستاذ محمد الزغول','Mr. Mohammad Alzghool'],ph:['مثلاً: إربد، صويلح، الزرقاء…','e.g. إربد، صويلح، الزرقاء…']};
 const VOICES=[
 ['والله استاذ محمد أحسن واشطر استاذ كيمياء خلى الصعب سهل وحفر المعلومات بعقولنا بطريقة ممتعة وحلوة. بنصحكم ما تراكمو ابدا حتى لو كان اشي بسيط','Honestly, Mr. Mohammad is the best chemistry teacher. He made the hard stuff easy and carved the information into our minds in a fun, lovely way. My advice: never let things pile up, even something small.','طالبة من جيل 2008','A 2008 student',1],
