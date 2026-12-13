@@ -14,7 +14,7 @@
 <a href="#top" class="brand" aria-label="الرئيسية" data-i-aria="home"><img src="zghoul-logo.webp" width="62" height="58" alt="شعار محمد الزغول" data-i-alt="logo"></a>
 <div class="navside">
 <button class="menu" type="button" aria-expanded="false" aria-controls="site-nav" data-i="menu">القائمة</button>
-<nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#about" data-i="n0">عن الأستاذ</a><a href="#question" data-i="n1">سؤال اليوم</a><a href="#library" data-i="n2">الشرح المجاني</a><a href="#bank" data-i="n4">بطاقات الشرح</a><a href="#voices" data-i="n5">آراء الطلاب</a><a href="#locations" data-i="n6">نقاط البيع</a><a href="#contact" data-i="n7">تواصل</a></nav>
+<nav id="site-nav" aria-label="التنقل الرئيسي"><a href="#about" data-i="n0">عن الأستاذ</a><a href="#question" data-i="n1">تحدّى حالك</a><a href="#library" data-i="n2">الشرح المجاني</a><a href="#bank" data-i="n4">بطاقات الشرح</a><a href="#voices" data-i="n5">آراء الطلاب</a><a href="#locations" data-i="n6">نقاط البيع</a><a href="#contact" data-i="n7">تواصل</a></nav>
 <button class="lang" type="button" id="lang" aria-label="Switch to English">EN</button>
 </div>
 </div></header>
@@ -27,7 +27,7 @@
 <p class="pill"><b></b><span data-i="pill">كيمياء التوجيهي الأردني · جيل 2009</span></p>
 <h1 data-i="h1"><span>العلامة الكاملة</span><em>إلها أصحاب.</em></h1>
 <p class="lead" data-i="lead">أكثر من 30 سنة وهو يبسّط الكيمياء لطلاب التوجيهي. ابدأ بسؤال اليوم وشوف بنفسك كيف بتصير المادة أسهل.</p>
-<div class="actions"><a class="btn lime" href="#question" id="startChallenge" data-i="cta1">⏱ جرّب تحدي الـ 30 ثانية</a><a class="btn outline" href="#voices" data-i="cta2">شو حكوا الطلاب؟</a></div>
+<div class="actions"><a class="btn lime" href="#question" id="startChallenge" data-i="cta1">⏱ تحدّى حالك بـ 30 ثانية</a><a class="btn outline" href="#voices" data-i="cta2">شو حكوا الطلاب؟</a></div>
 <div class="stats">
 <div class="stat"><strong><span class="cnt" data-to="30">0</span>+</strong><span data-i="s1">سنة خبرة بتدريس الكيمياء</span></div>
 <div class="stat"><strong><span class="cnt" id="libCount" data-to="140">0</span>+</strong><span data-i="s2">مكتبة بكل المحافظات</span></div>
@@ -59,14 +59,13 @@
 </div></div></section>
 
 <section class="section pos" id="question"><div class="deco" data-d="benz" style="top:30px;inset-inline-end:3%;width:150px"></div><div class="deco" data-d="bub"></div><div class="wrap quiz-grid">
-<div class="rv"><p class="eyebrow" data-i="q0">الحموض والقواعد</p><h2 data-i="q1">سؤال اليوم</h2><p class="intro" data-i="q2">عندك 30 ثانية. اختار إجابتك وشوف كيف بتوصل للحل.</p>
+<div class="rv"><p class="eyebrow" data-i="q0">الغازات</p><h2 data-i="q1">تحدّى حالك</h2><p class="intro" data-i="q2">عندك 30 ثانية لكل سؤال، ومع كل دخول بيطلعلك سؤال جديد من مكثّف الأستاذ.</p>
 <svg class="flask" viewBox="0 0 120 150" aria-hidden="true"><path d="M45 8h30M50 8v42L14 122a12 12 0 0 0 11 18h70a12 12 0 0 0 11-18L70 50V8" fill="none" stroke="#061536" stroke-width="5" stroke-linejoin="round"/><path class="liquid" d="M28 98h64l14 26a10 10 0 0 1-9 14H23a10 10 0 0 1-9-14z" fill="#154bfe"/><circle class="b" cx="52" cy="112" r="5" fill="#f5ff00"/><circle class="b" cx="66" cy="118" r="4" fill="#fff"/><circle class="b" cx="58" cy="106" r="3" fill="#f5ff00"/></svg></div>
 <div class="quiz rv">
 <div class="qtop"><span data-i="q3">⏱ التحدي</span><span class="timer" id="timer">30</span></div>
 <div class="bar"><i id="tbar"></i></div>
-<h3 data-i="q4">إذا كان تركيز أيون الهيدرونيوم في محلول يساوي <bdi>1 × 10⁻⁴ M</bdi>، شو قيمة <bdi>pH</bdi>؟</h3>
-<div class="answers" role="group" aria-label="خيارات الإجابة">
-<button class="answer" type="button" data-value="2">أ. <bdi>2</bdi></button><button class="answer" type="button" data-value="4">ب. <bdi>4</bdi></button><button class="answer" type="button" data-value="7">ج. <bdi>7</bdi></button><button class="answer" type="button" data-value="10">د. <bdi>10</bdi></button></div>
+<div class="qbody" dir="rtl" lang="ar"><h3 id="qtext"></h3><div id="qfig"></div>
+<div class="answers" role="group" aria-label="خيارات الإجابة"><button class="answer" type="button" data-k="0"></button><button class="answer" type="button" data-k="1"></button><button class="answer" type="button" data-k="2"></button><button class="answer" type="button" data-k="3"></button></div></div>
 <p id="feedback" role="status" hidden></p>
 <button type="button" class="small-btn" id="retry" hidden data-i="retry">جرّب مرة ثانية</button>
 </div></div></section>
@@ -122,5 +121,6 @@
 </main>
 <footer class="site"><div class="wrap"><a href="#top" data-i="ft1">كيمياء الزغول · أعلى الصفحة</a><a href="https://www.youtube.com/@alzghool" target="_blank" rel="noopener noreferrer" data-i="ft2">قناة الأستاذ على يوتيوب</a><span class="credit"><span data-i="ft3">تصميم</span><img src="rasina-logo.svg" alt="رَسينا RASINA" width="78" height="44"></span></div></footer>
 <script src="libs.js"></script>
+<script src="questions.js"></script>
 <script src="app.js"></script>
 </body></html>

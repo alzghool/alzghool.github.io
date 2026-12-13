@@ -1,17 +1,17 @@
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const EN={menu:'Menu',n0:'About',n1:'Daily question',n2:'Free lessons',n3:'Booklets',n4:'Lesson cards',n5:'Students say',n6:'Where to buy',n7:'Contact',
+const EN={menu:'Menu',n0:'About',n1:'Challenge yourself',n2:'Free lessons',n3:'Booklets',n4:'Lesson cards',n5:'Students say',n6:'Where to buy',n7:'Contact',
 pill:'Jordanian Tawjihi Chemistry · Class of 2009',h1:'<span>Full marks</span><em>are within reach.</em>',
 lead:'30+ years making chemistry simple for Tawjihi students. Start with today’s question and see how much easier it gets.',
-cta1:'⏱ Take the 30‑second challenge',cta2:'What students say',s1:'years teaching chemistry',s2:'bookshops across Jordan',s3v:'Free',s3:'lessons on YouTube',
+cta1:'⏱ Challenge yourself in 30 seconds',cta2:'What students say',s1:'years teaching chemistry',s2:'bookshops across Jordan',s3v:'Free',s3:'lessons on YouTube',
 chip1:'⚗️ Chemistry is our game',chip2:'💯 Full marks',cap:'Mr. Mohammad Alzghool',
 yrs:'years',elname:'Alzghool · element of success',a0:'Meet the teacher',a1:'Mr. Mohammad Alzghool',
 a2:'Decades of turning the hardest chemistry units into clear ideas, with an engaging style and practice questions shaped like the real exam.',
 f1:'30+ years of experience',f1s:'teaching chemistry',f2:'Teacher on Hisas Online',f2s:'lesson cards for both semesters',f3:'Teacher at Zarqa University Schools',f3s:'classroom experience with students',f4:'Free lessons on YouTube',f4s:'foundations, explanations, reviews',
 st1:'Explanations',st2:'Questions',st3:'Exams',
-q0:'Acids & Bases',q1:'Question of the day',q2:'You have 30 seconds. Pick your answer and see how to reach the solution.',q3:'⏱ Challenge',
-q4:'If the hydronium ion concentration in a solution is <bdi>1 × 10⁻⁴ M</bdi>, what is the <bdi>pH</bdi>?',retry:'Try again',
+q0:'Gases',q1:'Challenge yourself',q2:'30 seconds per question, and a new question from Mr. Alzghool’s booklet on every visit. Questions are in Arabic, as in the Tawjihi exam.',q3:'⏱ Challenge',
+retry:'Try again',
 l1:'Foundations & free lessons',l2:'Start with the foundation lessons or pick your unit to review and solve questions.',l3:'▶ Free foundation lessons',
 l4:'Acids & Bases',l5:'Tables and questions from the question‑bank booklet.',l6:'Watch the tables lesson',l7:'Gases',l8:'Review the unit and practise e‑exam questions.',l9:'Gas lessons on the channel',l10:'Liquid state',l11:'Review the lesson ideas with a solved e‑exam.',l12:'Liquid state exam solution',
 c0:'Class of 2009 · Second year',c1:'Chemistry booklets',c2:'Mr. Alzghool’s unit booklets and the first‑semester intensive.',c3:'Unit 1 booklet',c4:'View in the teacher’s booklets',c5:'Unit 2 booklet',c6:'Booklet details',c7:'Unit 3 booklet',c8:'Unit 4 booklet',c9:'Booklet details · Health stream',c10:'Intensive & question bank',c11:'First semester',c12:'View in the teacher’s booklets',c13:'Browse booklets on Dabrni',
@@ -47,7 +47,6 @@ function apply(){
  for(const el of $$('[data-i-aria]'))el.setAttribute('aria-label',ATTR[el.dataset.iAria][en?1:0]);
  for(const el of $$('[data-i-ph]'))el.placeholder=ATTR[el.dataset.iPh][en?1:0];
  const b=$('#lang');b.textContent=en?'عربي':'EN';b.setAttribute('aria-label',en?'التبديل إلى العربية':'Switch to English');
- const ans=['أ','ب','ج','د'],ane=['A','B','C','D'];$$('.answer').forEach((a,i)=>a.innerHTML=`${en?ane[i]:ans[i]}. <bdi>${a.dataset.value}</bdi>`);
  voices();renderStores();if(!$('#feedback').hidden)showFeedback(lastPick);
 }
 $('#lang').addEventListener('click',()=>{lang=L()?'ar':'en';try{localStorage.setItem('zg-lang',lang)}catch(e){}apply()});
@@ -83,15 +82,23 @@ function renderStores(){
 $('#libCount').dataset.to=Math.floor(LIBS.length/10)*10;
 /* quiz with timer */
 const T=30;let left=T,iv=null,lastPick=null,started=false;
-function tickT(){left--;$('#timer').textContent=left;$('#tbar').style.width=(left/T*100)+'%';if(left<=0){clearInterval(iv);iv=null;if(!lastPick)showFeedback('time')}}
+function tickT(){left--;$('#timer').textContent=left;$('#tbar').style.width=(left/T*100)+'%';if(left<=0){clearInterval(iv);iv=null;if(!lastPick){lastPick='time';$$('.answer').forEach(a=>a.classList.toggle('correct',a.dataset.k===String(Q.a)));showFeedback('time')}}}
 function startT(){if(iv||lastPick)return;started=true;left=T;$('#timer').textContent=T;$('#tbar').style.width='100%';iv=setInterval(tickT,1000)}
-function showFeedback(v){const ok=v==='4',f=$('#feedback');const used=T-left;
- const why=L()?'because <bdi>pH = −log₁₀(10⁻⁴) = 4</bdi>.':'لأن <bdi>pH = −log₁₀(10⁻⁴) = 4</bdi>.';
- f.innerHTML=v==='time'?`<strong>${L()?'Time’s up! The answer is 4,':'خلص الوقت! الإجابة 4،'}</strong> ${why}`:`<strong>${ok?(L()?`Correct in ${used}s! 🎉`:`إجابتك صح بـ ${used} ثانية! 🎉`):(L()?'Not quite, the answer is 4,':'مش هي، الإجابة الصحيحة 4،')}</strong> ${why}`;
+/* a different question on each visit: walk a shuffled deck saved in localStorage so all questions come up before any repeats */
+const LET=['أ','ب','ج','د'];
+function pickQ(){let d=[],i=0;try{const st=JSON.parse(localStorage.getItem('zg-qdeck')||'null');if(st&&st.n===QS.length){d=st.d;i=st.i}}catch(e){}
+ if(!d.length||i>=d.length){const last=d[d.length-1];d=QS.map((_,k)=>k);for(let k=d.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[d[k],d[j]]=[d[j],d[k]]}if(d[0]===last&&d.length>1)[d[0],d[1]]=[d[1],d[0]];i=0}
+ try{localStorage.setItem('zg-qdeck',JSON.stringify({n:QS.length,d,i:i+1}))}catch(e){}return d[i]}
+const qi=pickQ(),Q=QS[qi];
+$('#qtext').innerHTML=`<span class="qnum">${qi+1}</span> ${Q.q}`;$('#qfig').innerHTML=Q.f?QFIG[Q.f]:'';$('#qfig').hidden=!Q.f;
+$$('.answer').forEach((a,i)=>a.innerHTML=`<b>${LET[i]})</b> <span>${Q.o[i]}</span>`);
+function showFeedback(v){const ok=v===String(Q.a),f=$('#feedback');const used=T-left;
+ const right=`<bdi dir="rtl">${LET[Q.a]}) ${Q.o[Q.a]}</bdi>`;
+ f.innerHTML=v==='time'?`<strong>${L()?'Time’s up! The answer is':'خلص الوقت! الإجابة الصحيحة'}</strong> ${right}`:ok?`<strong>${L()?`Correct in ${used}s! 🎉`:`إجابتك صح بـ ${used} ثانية! 🎉`}</strong>`:`<strong>${L()?'Not quite, the answer is':'مش هي، الإجابة الصحيحة'}</strong> ${right}`;
  f.hidden=false;$('#retry').hidden=false}
-$$('.answer').forEach(btn=>btn.addEventListener('click',e=>{if(lastPick)return;lastPick=btn.dataset.value;clearInterval(iv);iv=null;
- $$('.answer').forEach(a=>{a.classList.toggle('correct',a.dataset.value==='4');a.classList.toggle('incorrect',a===btn&&lastPick!=='4')});
- showFeedback(lastPick);if(lastPick==='4')burst(e.clientX,e.clientY)}));
+$$('.answer').forEach(btn=>btn.addEventListener('click',e=>{if(lastPick)return;lastPick=btn.dataset.k;clearInterval(iv);iv=null;const c=String(Q.a);
+ $$('.answer').forEach(a=>{a.classList.toggle('correct',a.dataset.k===c);a.classList.toggle('incorrect',a===btn&&lastPick!==c)});
+ showFeedback(lastPick);if(lastPick===c)burst(e.clientX,e.clientY)}));
 $('#retry').addEventListener('click',()=>{lastPick=null;$$('.answer').forEach(a=>a.classList.remove('correct','incorrect'));$('#feedback').hidden=true;$('#retry').hidden=true;iv=null;startT()});
 $('#startChallenge').addEventListener('click',()=>setTimeout(startT,500));
 function burst(x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const s=['H⁺','OH⁻','e⁻','⚛','O₂','✦'];
