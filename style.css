@@ -229,3 +229,4 @@ header[data-open] nav{display:flex;animation:open .25s ease}nav a{flex:1 1 45%;p
 [dir=ltr] .answer{text-align:right}
 @media(max-width:560px){.answers{grid-template-columns:minmax(0,1fr)}.answer{min-height:46px;padding:12px}}
 .credit a.rasina{display:inline-flex;transition:opacity .2s}.credit a.rasina:hover{opacity:.8}
+.credit.rasina{gap:8px;color:#dce5ff;text-decoration:none;opacity:.85}.credit.rasina:hover{opacity:1}.credit.rasina img{height:34px;width:34px}
